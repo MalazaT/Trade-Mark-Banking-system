@@ -73,7 +73,7 @@ public class AccountDAO {
     }
 
     //update Balance
-    public boolean uqdateBalance(int accountNumber,BigDecimal newBalance) throws SQLException{
+    public boolean updateBalance(int accountNumber,BigDecimal newBalance) throws SQLException{
 
         String sql="""
                 UPDATE Account SET balance=? WHERE account_number=?
