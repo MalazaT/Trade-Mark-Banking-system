@@ -1,7 +1,7 @@
 package util;
 
 public class AccountGenerator {
-    private static final int BASE_ACCOUNT_NUMBER=20260000;
+    private static final int BASE_ACCOUNT_NUMBER=20270100;
 
     private AccountGenerator(){
     }
