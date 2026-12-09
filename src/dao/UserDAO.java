@@ -2,8 +2,7 @@ package dao;
 import model.user;
 
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
+
 
 import db.DBConnection;
 
@@ -29,32 +28,33 @@ public class UserDAO {
     }
 
     //Login  User
-    public user loginUser(String email, String pin) throws SQLException{
-        String sql= """
-                SELECT * FROM Users WHERE email=? AND pin=?
-                """;
-        
-        try(Connection con= DBConnection.getConnection();
-        PreparedStatement ps= con.prepareStatement(sql)){
-            ps.setString(1, email);
-            ps.setString(2,pin);
-            
+   public user loginUser(String email, String pin)throws SQLException {
 
-        ResultSet rs= ps.executeQuery();
+    String sql = """
+            SELECT * FROM Users WHERE email = ? AND pin = ?
+            """;
 
-        if(rs.next()){
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setString(1, email);
+        ps.setString(2, pin);
+
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
             return new user(
-                rs.getInt("user_id"),
-                rs.getString("first_name"),
-                rs.getString("last_name"),
-                rs.getString("phone"),
-                rs.getString("email"),
-                rs.getString("pin")
-            );
+                    rs.getInt("user_id"),
+                    rs.getString("first_name"),
+                    rs.getString("last_name"),
+                    rs.getString("phone"),
+                    rs.getString("email"),
+                    rs.getString("pin"));
         }
     }
+
     return null;
-    }
+}
 
     // Get User by ID
     public user getUserbyID(int userId) throws SQLException{
@@ -84,48 +84,52 @@ public class UserDAO {
 }
 
 // Get all users
-public List<user> getAllUsers() throws SQLException{
-    List<user> users= new ArrayList<>();
+public user getAllUser(int userId)throws SQLException {
 
-    String sql="""
-            SELECT * FROM Users
+    String sql = """
+            SELECT * FROM Users WHERE user_id = ?
             """;
 
-    try(Connection con=DBConnection.getConnection();
-       Statement stmt= con.createStatement();
-       ResultSet rs= stmt.executeQuery(sql)){
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
 
-        while(rs.next()){
+        ps.setInt(1, userId);
 
-            user User= new user(
-                rs.getInt("user_id"),
-                rs.getString("first_name"),
-                rs.getString("last_name"),
-                rs.getString("phone"),
-                rs.getString("email"),
-                rs.getString("pin")
-            );
-            users.add(User);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+
+            return new user(
+                    rs.getInt("user_id"),
+                    rs.getString("first_name"),
+                    rs.getString("last_name"),
+                    rs.getString("phone"),
+                    rs.getString("email"),
+                    rs.getString("pin"));
         }
-       }
-    return users;
+    }
+
+    return null;
 }
 
+
 //Check if Email exists
-public boolean emailExists(String email) throws SQLException{
-    String sql="""
-            SELECT user_id FROM User WHERE email=?
+public boolean emailExists(String email) throws SQLException {
+
+    String sql = """
+            SELECT user_id FROM Users WHERE email = ?
             """;
 
-    try (Connection con= DBConnection.getConnection();
-       PreparedStatement ps= con.prepareStatement(sql)){
-         ps.setString(1, email);
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
 
-         ResultSet rs= ps.executeQuery();
+        ps.setString(1, email);
 
-         return rs.next();
-       }
-      
+        ResultSet rs = ps.executeQuery();
+
+        return rs.next();
     }
+}
+
 
 }
