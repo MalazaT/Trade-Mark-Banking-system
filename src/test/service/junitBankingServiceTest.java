@@ -13,7 +13,7 @@ public class junitBankingServiceTest {
     //Test should return True (able to Deposit)
     @Test 
     public void testDepositMethod() throws SQLException{
-        boolean depositResult= service.deposit(20260013, new BigDecimal("370.20"));
+        boolean depositResult= service.deposit(20260013, new BigDecimal("1000.20"));
         assertTrue(depositResult);
     }
 
