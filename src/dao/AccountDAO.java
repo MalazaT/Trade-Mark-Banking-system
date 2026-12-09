@@ -13,7 +13,7 @@ public class AccountDAO {
     public boolean createAccount(account Account) throws SQLException{
        
         String sql= """
-                INSERT INTO Acoounts(user_id, balance, status) Values(?,?,?)
+                INSERT INTO Acoount(user_id, balance, status) Values(?,?,?)
                     """;
         try(Connection con=DBConnection.getConnection();
         PreparedStatement ps= con.prepareStatement(sql)){
@@ -31,7 +31,7 @@ public class AccountDAO {
     public account getAccountByNumber(int accountNumber) throws SQLException{
 
         String sql="""
-                SELECT * FROM Accounts WHERE account_number=?
+                SELECT * FROM Account WHERE account_number=?
                   """;
     
         try(Connection con= DBConnection.getConnection();
@@ -57,7 +57,7 @@ public class AccountDAO {
     public BigDecimal getBalance (int accountNumber) throws SQLException{
          
         String sql="""
-                SELECT balance FROM Accounts WHERE account_number=?
+                SELECT balance FROM Account WHERE account_number=?
                   """;
         try (Connection con=DBConnection.getConnection();
         PreparedStatement ps=con.prepareStatement(sql)){
@@ -76,7 +76,7 @@ public class AccountDAO {
     public boolean updateBalance(int accountNumber,BigDecimal newBalance) throws SQLException{
 
         String sql="""
-                UPDATE Accounts SET balance=? WHERE account_number=?
+                UPDATE Account SET balance=? WHERE account_number=?
                 """;
         try(Connection con=DBConnection.getConnection();
         PreparedStatement ps=con.prepareStatement(sql)){
@@ -92,7 +92,7 @@ public class AccountDAO {
     public boolean blockAccount(int accountNumber) throws SQLException{
 
         String sql="""
-                UPDATE Accounts SET status='BLOCKED' WHERE account_number=?
+                UPDATE Account SET status='BLOCKED' WHERE account_number=?
                   """;
         try(Connection con=DBConnection.getConnection();
         PreparedStatement ps=con.prepareStatement(sql)){
@@ -106,7 +106,7 @@ public class AccountDAO {
     public boolean activateAccount(int accountNumber) throws SQLException{
 
         String sql="""
-                UPDATE Accounts Set status= 'ACTIVE' WHERE account_number=?
+                UPDATE Account Set status= 'ACTIVE' WHERE account_number=?
                 """;
         try(Connection con= DBConnection.getConnection();
         PreparedStatement ps=con.prepareStatement(sql)){
